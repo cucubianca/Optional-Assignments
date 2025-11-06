@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #keyboard {
+            background-color: #333;
+            border: 1px solid black;
+            padding-top: 200px;
+            padding-bottom: 20px;
+            padding-left: 30px;
+            padding-right: 30px;
+
+            /*Center the entire keyboard on the viewport. You can use vw and vh units of measure for setting the viewport size and flex to position the entire keyboard.*/
+            width:90vw;
+            max-width: 100vw;
+           
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height:auto;
+            margin-left: 20px;
+            margin-right: 20px;
+            /*Add a border radius for keyboard, keypad and keys as appropriate, to create a more realistic look of the corners.*/
+            border-radius: 15px;
+        }
+        body{
+            height:100vh;
+            margin:1px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #keypad {
+            background-color: black;
+            display: flex;
+            max-width: 90vw;
+        }
+        .whiteKey {
+            height: 240px;
+            width: 40px;
+            background-color: white;
+            border: 1px solid black;
+            border-radius: 5px;
+            transition: background-color 0.1s ease; 
+            transition: box-shadow 0.1s ease;
+            box-shadow:inset 0 2px 5px lightgrey;
+            position: relative;
+        }
+        .blackKey {
+            height: 140px;
+            width: 24px;
+            background-color: black;
+            border: 1px solid black;
+            margin: 0 -13px;
+            z-index: 2;
+            border-radius: 5px;
+            transition: background-color 0.1s ease; 
+            transition: box-shadow 0.1s ease;
+            box-shadow:0 2px 5px rgb(30, 27, 27);
+            position: relative;
+        }
+        /*Position them at the bottom of each white key. Style them with a small font size (10px) and centered alignment. */
+        .noteLabel{
+            position: absolute;
+            bottom: 5px;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            color: lightslategray;
+            pointer-events: none;
+        }
+        /*Add visual feedback when hovering over keys. White keys should turn light gray (#f0f0f0) and black keys should turn dark gray (#333) when hovered.*/
+        /*Add smooth CSS transitions to all hover and active states created in exercise 2. The transitions should take 0.1 seconds.*/
+        /*White keys should have an inset shadow*/
+        .whiteKey:hover{
+            background-color: #f0f0f0;
+            transition: background-color 0.1s ease; 
+            transition: box-shadow 0.1s ease;
+            box-shadow:inset 0 2px 5px rgb(171, 169, 169);
+        }
+        /*Black keys should have a subtle drop shadow*/
+        .blackKey:hover{
+            background-color: #333;
+            transition: background-color 0.1s ease; 
+            transition: box-shadow 0.1s ease;
+            box-shadow:0 2px 5px black;
+        }
+        .keypad { /*Modify the CSS so that the keypad always fills 100% of the available width in the keyboard container, regardless of screen resolution.*/
+            width: 100%;
+            display: flex;
+            position: relative;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="keyboard">
+        <div id="keypad">     
+            <!--Add note labels (C, D, E, F, G, A, B) to the white keys, then repeat. Position them at the bottom of each white key. Style them with a small font size (10px) and centered alignment. Do the same exercise for black keys, by adding the appropriate labels (C#, Eb, F#, G#, Bb). In the end, for one octave (first 12 keys), the order of the labels should be: C C# D Eb E F F# G G# A Bb B. Then, repeat for the rest of the keys.-->       
+            <div class="whiteKey"><div class="noteLabel">C</div></div>
+            <div class="blackKey"><div class="noteLabel">C#</div></div>
+            <div class="whiteKey"><div class="noteLabel">D</div></div>
+            <div class="blackKey"><div class="noteLabel">Eb</div></div>
+            <div class="whiteKey"><div class="noteLabel">E</div></div>            
+            <div class="whiteKey"><div class="noteLabel">F</div></div>
+            <div class="blackKey"><div class="noteLabel">F#</div></div>
+            <div class="whiteKey"><div class="noteLabel">G</div></div>
+            <div class="blackKey"><div class="noteLabel">G#</div></div>
+            <div class="whiteKey"><div class="noteLabel">A</div></div>
+            <div class="blackKey"><div class="noteLabel">Bb</div></div>            
+            <div class="whiteKey"><div class="noteLabel">B</div></div>
+           <div class="whiteKey"><div class="noteLabel">C</div></div>
+            <div class="blackKey"><div class="noteLabel">C#</div></div>
+            <div class="whiteKey"><div class="noteLabel">D</div></div>
+            <div class="blackKey"><div class="noteLabel">Eb</div></div>
+            <div class="whiteKey"><div class="noteLabel">E</div></div>            
+            <div class="whiteKey"><div class="noteLabel">F</div></div>
+            <div class="blackKey"><div class="noteLabel">F#</div></div>
+            <div class="whiteKey"><div class="noteLabel">G</div></div>
+            <div class="blackKey"><div class="noteLabel">G#</div></div>
+            <div class="whiteKey"><div class="noteLabel">A</div></div>
+            <div class="blackKey"><div class="noteLabel">Bb</div></div>            
+            <div class="whiteKey"><div class="noteLabel">B</div></div>
+            <div class="whiteKey"><div class="noteLabel">C</div></div>
+            <div class="blackKey"><div class="noteLabel">C#</div></div>
+            <div class="whiteKey"><div class="noteLabel">D</div></div>
+            <div class="blackKey"><div class="noteLabel">Eb</div></div>
+            <div class="whiteKey"><div class="noteLabel">E</div></div>            
+            <div class="whiteKey"><div class="noteLabel">F</div></div>
+            <div class="blackKey"><div class="noteLabel">F#</div></div>
+            <div class="whiteKey"><div class="noteLabel">G</div></div>
+            <div class="blackKey"><div class="noteLabel">G#</div></div>
+            <div class="whiteKey"><div class="noteLabel">A</div></div>
+            <div class="blackKey"><div class="noteLabel">Bb</div></div>            
+            <div class="whiteKey"><div class="noteLabel">B</div></div>
+           <div class="whiteKey"><div class="noteLabel">C</div></div>
+            <div class="blackKey"><div class="noteLabel">C#</div></div>
+            <div class="whiteKey"><div class="noteLabel">D</div></div>
+            <div class="blackKey"><div class="noteLabel">Eb</div></div>
+            <div class="whiteKey"><div class="noteLabel">E</div></div>            
+            <div class="whiteKey"><div class="noteLabel">F</div></div>
+            <div class="blackKey"><div class="noteLabel">F#</div></div>
+            <div class="whiteKey"><div class="noteLabel">G</div></div>
+            <div class="blackKey"><div class="noteLabel">G#</div></div>
+            <div class="whiteKey"><div class="noteLabel">A</div></div>
+            <div class="blackKey"><div class="noteLabel">Bb</div></div>            
+            <div class="whiteKey"><div class="noteLabel">B</div></div>
+            <div class="whiteKey"><div class="noteLabel">C</div></div>
+            <div class="blackKey"><div class="noteLabel">C#</div></div>
+            <div class="whiteKey"><div class="noteLabel">D</div></div>
+            <div class="blackKey"><div class="noteLabel">Eb</div></div>
+            <div class="whiteKey"><div class="noteLabel">E</div></div>            
+            <div class="whiteKey"><div class="noteLabel">F</div></div>
+            <div class="blackKey"><div class="noteLabel">F#</div></div>
+            <div class="whiteKey"><div class="noteLabel">G</div></div>
+            <div class="blackKey"><div class="noteLabel">G#</div></div>
+            <div class="whiteKey"><div class="noteLabel">A</div></div>
+            <div class="blackKey"><div class="noteLabel">Bb</div></div>            
+            <div class="whiteKey"><div class="noteLabel">B</div></div>                     
+            <div class="whiteKey"><div class="noteLabel">C</div></div>
+        </div>
+    </div>
+</body>
+</html>
